@@ -1,12 +1,12 @@
 **Smart Waste Management System**
-# ♻️ Smart Waste Management System (SWMS)
+# ♻️ Smart Waste Management System
 
 A web-based application that allows users to **report illegal waste dumping** by uploading photos. 
 The system uses AI to automatically classify the type of waste and notifies the concerned authorities via email.
 
 ---
 
-## 🌟 Features
+## Features
 
 - Upload waste images for AI-based classification
 - Automatically detects waste type: **Biodegradable**, **Non-Biodegradable**, or **Medical**
@@ -17,7 +17,7 @@ The system uses AI to automatically classify the type of waste and notifies the 
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer      | Technology                        |
 |------------|-----------------------------------|
@@ -29,7 +29,7 @@ The system uses AI to automatically classify the type of waste and notifies the 
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 SWMS/
@@ -46,8 +46,6 @@ SWMS/
 ```
 
 ---
-
-## 🚀 Getting Started
 
 ### 1. Clone the repository
 
@@ -132,3 +130,5 @@ After each report, an automated email is sent to the configured authority email 
 - Detected waste type & confidence scores
 
 ---
+## Author
+George Jibin Verghese
