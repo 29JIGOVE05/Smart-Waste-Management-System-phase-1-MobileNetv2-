@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Waste Management System | Report Dumping</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='wastemanagement.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">♻️</span>
+                <span>Smart Waste Management</span>
+            </div>
+        </nav>
+    </header>
+    <div class="main-content">
+        <div class="container">
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1 style="color: #2c3e50; font-size: 2.5rem;">Report Illegal Dumping</h1>
+                <p style="color: #666; font-size: 1.2rem;">Help keep our city clean by submitting a report below.</p>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number" id="reportCounter">0</div>
+                    <div class="stat-label">Reports Submitted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0.0s</div>
+                    <div class="stat-label">Avg Processing</div>
+                </div>
+            </div>
+            <div class="upload-card" id="uploadCard">
+                <h2 class="section-title">Upload Evidence</h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text">Click to upload or drag photos here</div>
+                    <div class="upload-subtext">PNG, JPG or JPEG (Max 5 files)</div>
+                </div>
+                <input type="file" id="fileInput" name= "images" accept="image/*" multiple capture="environment">
+
+                <div class="image-preview-container" id="imagePreviewContainer">
+                    <h3 style="color: #666; font-size: 1rem;">Selected Images (<span id="imageCount">0</span>):</h3>
+                    <div class="preview-grid" id="previewGrid"></div>
+                </div>
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label>📍Location</label>
+                        <button type="button" class="location-btn" id="getLocationBtn">
+                            Get Current Location
+                        </button>
+                        <div class="location-info" id="locationInfo">
+                            <p id="latLng">Latitude: - | Longitude: -</p>
+                            <p id="accuracy">Accuracy: -</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Estimated Waste Type</label>
+                        <select id="wasteType">
+                            <option value="">Let AI Classify</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Estimated Size</label>
+                            <select id="wasteSize" required>
+                                <option value="">Select Size</option>
+                                <option value="small">Small (Few items)</option>
+                                <option value="medium">Medium (Cart load)</option>
+                                <option value="large">Large (Truck load)</option>
+                                <option value="very-large">Very Large (Multiple trucks)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Urgency Level</label>
+                            <select id="urgency" required>
+                                <option value="">Select Urgency</option>
+                                <option value="routine">Routine</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High Priority</option>
+                                <option value="critical">Critical (Medical/Hazardous)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="userName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="userPhone" placeholder="+91-XXXXXXXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Details (Optional)</label>
+                        <textarea id="description" placeholder="Describe the location, landmarks, or any additional information..."></textarea>
+                    </div>
+                    <button type="button" class="submit-btn" id="submitBtn" disabled>
+                        Submit Report
+                    </button>
+                </form>
+            </div>
+            <div class="result-card" id="resultCard">
+                <div class="result-icon"></div>
+                <h2>Report Submitted Successfully!</h2>
+                <p>Your tracking number is:</p>
+                <div class="tracking-number" id="trackingNumber">-</div>
+                <div class="classification-result">
+                    <h3 style="color: #27ae60; margin-bottom: 1rem;">AI Classification Results</h3>
+                    <div class="classification-item">
+                        <span><strong>Images Processed:</strong></span>
+                        <span id="resultImageCount">-</span>
+                    </div>
+                    <div class="classification-item">
+                        <span><strong>Detected Waste Type:</strong></span>
+                        <span id="detectedType">-</span>
+                    </div>
+                    <div class="waste-breakdown">
+                        <p>Biodegradable: <span id="bio"></span>%</p>
+                        <p>Non-Biodegradable: <span id="nonbio"></span>%</p>
+                        <p>Medical: <span id="medical"></span>%</p>
+                    </div>
+                    <div class="classification-item">
+                        <span><strong>Confidence Level:</strong></span>
+                        <span id="confidence">-</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+                    </div>
+                    <div class="classification-item">
+                        <span><strong>Priority:</strong></span>
+                        <span id="priority">-</span>
+                    </div>
+                    <div class="classification-item">
+                        <span><strong>Status:</strong></span>
+                        <span style="color: #27ae60; font-weight: bold;">✓ Verified & Forwarded to Authorities</span>
+                    </div>
+                </div>
+
+                <p style="color: #666; margin-top: 1rem;">
+                    You will receive updates via Email when authorities take action on your report.
+                </p>
+
+                <button class="new-report-btn" id="newReportBtn">Submit Another Report</button>
+
+                <div style="margin-top: 2rem; text-align:center;">
+                    <h3>Check Report Status</h3>
+                    <input type="text" id="trackingInput" placeholder="Enter Tracking Number">
+                    <button class="Check_btn"onclick="checkStatus()">Check</button>
+                    <p id="statusResult"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="processing" id="processing">
+        <div class="processing-content">
+            <div class="spinner"></div>
+            <h3>Processing Your Report...</h3>
+            <p>AI is analyzing the images and verifying waste type</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Smart Waste Management</h3>
+                <p>AI-powered solution for cleaner, healthier cities. An EPICS project by VIT Bhopal University students.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Team</h3>
+                <ul>
+                    <li>Manas Rai (23BCE11202)</li>
+                    <li>Anushka Praveen Sadhu (23BCE11845)</li>
+                    <li>George Jibin Verghese (23BCE10392)</li>
+                    <li>Anshika Dubey (23MIM10083)</li>
+                    <li>Gayatri Mishra (23BHI10025)</li>
+                    <li>Lovesh Chittora (23BAI10985)</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><b>Organization:</b> VIT Bhopal University, MP</li>
+                    <li><b>Email:</b> smartwaste@gmail.com</li>
+                    <li><b>Phone:</b> +91-1234567890</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Smart Waste Management System | VIT Bhopal University EPICS Project</p>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='wastemanagement.js') }}"></script>
+</body>
+</html>
