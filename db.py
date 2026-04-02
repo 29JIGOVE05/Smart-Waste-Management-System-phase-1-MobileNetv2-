@@ -4,7 +4,7 @@ def get_connection():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="jibinvibin",
+        password="password",
         database="smart_waste_management_system"
     )
 
